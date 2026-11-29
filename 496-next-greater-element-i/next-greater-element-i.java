@@ -2,8 +2,6 @@ class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
          int n = nums2.length;
 
-        int[] ans = new int[n];
-
         Stack<Integer> st = new Stack<>();
         HashMap<Integer,Integer> map=new HashMap<>();
 
@@ -12,8 +10,6 @@ class Solution {
             while(!st.isEmpty() && nums2[i] > nums2[st.peek()]) {
 
                 int index = st.pop();
-
-                ans[index] = nums2[i];
                 map.put(nums2[index],nums2[i]);
             }
 
@@ -24,7 +20,6 @@ class Solution {
 
         while(!st.isEmpty()) {
             int index=st.pop();
-            ans[index] = -1;
             map.put(nums2[index],-1);
         }
 
