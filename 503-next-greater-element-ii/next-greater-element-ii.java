@@ -3,7 +3,6 @@ class Solution {
         
         int n=nums.length;
         Stack<Integer> st=new Stack<>();
-        Stack<Integer> temp=new Stack<>();
         int[] ans=new int[n];
         Arrays.fill(ans,-1);
         for(int i=0;i<n;i++){
@@ -23,7 +22,6 @@ class Solution {
                     int index=st.pop();
                     ans[index]=current;
                 }
-                st.push(i);
             }
         }
 
